@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Mulish:wght@300;400;500;600;700&family=Pinyon+Script&display=swap" rel="stylesheet">
+<script src="./image-slot.js"></script>
+<style>
+  html{scroll-behavior:smooth}
+  body{margin:0;background:#FBF7F0;color:#3D372E;font-family:Mulish,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  *{box-sizing:border-box}
+  a{color:#A87F52;text-decoration:none}
+  a:hover{color:#8A6A44}
+  ::selection{background:#F6E1E3;color:#3D372E}
+  [data-reveal]{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.22,1,.36,1),transform .9s cubic-bezier(.22,1,.36,1)}
+  [data-reveal][data-shown]{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){[data-reveal]{transition:none}}
+  image-slot{--is-bg:#EFE7DA}
+  @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+  .floaty{animation:floaty 5.5s ease-in-out infinite}
+  #dbi-top{transition:opacity .3s ease,transform .3s ease}
+  @media (prefers-reduced-motion:reduce){.floaty{animation:none}}
+  @keyframes trailPop{0%{opacity:0;transform:translate(-50%,-50%) scale(.35) rotate(var(--r))}22%{opacity:1}55%{opacity:.55}100%{opacity:0;transform:translate(-50%,-50%) scale(1.15) rotate(var(--r))}}
+  @media (max-width:359px){
+    #dbi-header nav{gap:8px !important;padding-left:12px !important;padding-right:12px !important}
+    #dbi-header nav a[href="#top"]{font-size:20px !important}
+    #dbi-header nav a[href="#inquiry"]{padding:9px 14px !important;font-size:10.5px !important}
+  }
+</style>
+</helmet>
+
+<div style="overflow-x:hidden">
+
+<!-- ANNOUNCEMENT BAR -->
+<div style="background:#6F8059;color:#F4F1E8;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;text-align:center;padding:10px 20px;font-weight:500">
+  Now open: The Cake Studio in Baltimore &#10024; As seen on WJZ&#8209;TV
+</div>
+
+<!-- NAV -->
+<header id="dbi-header" style="position:sticky;top:0;z-index:40;background:rgba(251,247,240,.86);backdrop-filter:blur(10px);border-bottom:1px solid #ECE4D6;transition:box-shadow .3s ease">
+  <div id="dbi-progress" style="position:absolute;left:0;top:0;height:2.5px;width:0;background:linear-gradient(90deg,#C9A57C,#B58A5F)"></div>
+  <nav style="max-width:1180px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px clamp(18px,5vw,44px)">
+    <button onClick="{{ toggleMenu }}" aria-label="Open menu" style="display:inline-flex;align-items:center;gap:9px;background:none;border:none;cursor:pointer;color:#3D372E;font:600 12px/1 Mulish,sans-serif;letter-spacing:.14em;text-transform:uppercase;padding:6px">
+      <span style="display:inline-flex;flex-direction:column;gap:4px"><span style="width:22px;height:1.5px;background:#3D372E;display:block"></span><span style="width:22px;height:1.5px;background:#3D372E;display:block"></span><span style="width:15px;height:1.5px;background:#3D372E;display:block"></span></span>
+      <span style="display:none">Menu</span>
+    </button>
+    <a href="#top" style="font-family:'Pinyon Script',cursive;font-size:clamp(26px,4.2vw,38px);color:#3D372E;line-height:1;white-space:nowrap">Daisy Baked It</a>
+    <a href="#inquiry" style="display:inline-flex;align-items:center;padding:11px 22px;border-radius:999px;background:#B58A5F;color:#fff;font:600 12px/1 Mulish,sans-serif;letter-spacing:.1em;text-transform:uppercase;transition:background .25s" style-hover="background:#9E764C;color:#fff">Order</a>
+  </nav>
+</header>
+
+<!-- MENU OVERLAY -->
+<sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+  <div onClick="{{ closeMenu }}" style="position:fixed;inset:0;z-index:60;background:rgba(251,247,240,.97);backdrop-filter:blur(6px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:40px">
+    <button onClick="{{ closeMenu }}" aria-label="Close" style="position:absolute;top:22px;right:26px;background:none;border:none;font-size:30px;line-height:1;color:#3D372E;cursor:pointer">&times;</button>
+    <a href="#offerings" onClick="{{ closeMenu }}" style="font-family:'Cormorant Garamond',serif;font-size:clamp(30px,6vw,52px);color:#3D372E">Cakes &amp; Cupcakes</a>
+    <a href="#offerings" onClick="{{ closeMenu }}" style="font-family:'Cormorant Garamond',serif;font-size:clamp(30px,6vw,52px);color:#3D372E">Weddings</a>
+    <a href="#cakesip" onClick="{{ closeMenu }}" style="font-family:'Cormorant Garamond',serif;font-size:clamp(30px,6vw,52px);color:#3D372E">Cake + Sip</a>
+    <a href="#studio" onClick="{{ closeMenu }}" style="font-family:'Cormorant Garamond',serif;font-size:clamp(30px,6vw,52px);color:#3D372E">The Studio</a>
+    <a href="#daisy" onClick="{{ closeMenu }}" style="font-family:'Cormorant Garamond',serif;font-size:clamp(30px,6vw,52px);color:#3D372E">About Daisy</a>
+    <a href="#inquiry" onClick="{{ closeMenu }}" style="margin-top:18px;display:inline-flex;padding:14px 30px;border-radius:999px;background:#B58A5F;color:#fff;font:600 13px/1 Mulish,sans-serif;letter-spacing:.1em;text-transform:uppercase">Start an order</a>
+  </div>
+</sc-if>
+
+<!-- HERO -->
+<section id="top" style="padding:clamp(40px,6vw,72px) clamp(18px,5vw,44px) clamp(30px,5vw,60px)">
+  <div style="max-width:1180px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:clamp(28px,5vw,64px);align-items:center">
+    <div data-reveal>
+      <div style="font:600 12px/1 Mulish,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#8F9E7E;margin-bottom:22px">Designer Cake Studio &middot; Baltimore</div>
+      <h1 style="font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(44px,7vw,82px);line-height:1.02;letter-spacing:-.5px;margin:0 0 22px;color:#3D372E">Your sweetest<br>moments start<br><span style="font-style:italic;color:#B58A5F">here.</span></h1>
+      <p style="font-size:clamp(16px,1.6vw,19px);line-height:1.7;color:#6E665A;max-width:440px;margin:0 0 34px">From picturesque custom cakes to hands on Cake + Sip experiences, we craft sweet memories one dessert at a time.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:14px">
+        <a href="#cakesip" style="display:inline-flex;align-items:center;justify-content:center;padding:16px 30px;border-radius:999px;background:#B58A5F;color:#fff;font:600 13px/1 Mulish,sans-serif;letter-spacing:.1em;text-transform:uppercase;transition:background .25s,transform .25s" style-hover="background:#9E764C;color:#fff;transform:translateY(-2px)">Book a Cake + Sip</a>
+        <a href="#inquiry" style="display:inline-flex;align-items:center;justify-content:center;padding:16px 30px;border-radius:999px;background:transparent;color:#3D372E;border:1px solid #D6C7B0;font:600 13px/1 Mulish,sans-serif;letter-spacing:.1em;text-transform:uppercase;transition:background .25s,border-color .25s" style-hover="background:#F3ECE0;border-color:#B58A5F">Order a Custom Cake</a>
+      </div>
+    </div>
+    <div data-reveal style="transition-delay:.12s;position:relative">
+      <div style="position:absolute;inset:-14px -14px auto auto;width:64%;height:64%;border:1px solid #DCCFB8;border-radius:20px;z-index:0"></div>
+      <div style="position:relative;z-index:1;aspect-ratio:4/5;border-radius:18px;overflow:hidden;box-shadow:0 24px 60px -30px rgba(120,90,50,.5)">
+        <image-slot id="hero-cake" src="https://images.unsplash.com/photo-1621303837174-89787a7d4729?q=80&w=1400&auto=format&fit=crop" credit="Photo by Katie Rosario on Unsplash" credit-href="https://unsplash.com/@xokatierosario" shape="rect" placeholder="Signature cake photo"></image-slot>
+      </div>
+      <div class="floaty" style="position:absolute;left:-10px;bottom:26px;z-index:2;background:#fff;border:1px solid #EEE5D6;border-radius:14px;padding:12px 18px;box-shadow:0 14px 30px -18px rgba(120,90,50,.5)">
+        <div id="dbi-count" style="font-family:'Pinyon Script',cursive;font-size:26px;color:#C97F89;line-height:1">21K+</div>
+        <div style="font:600 10px/1.4 Mulish,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#8A8175">on Instagram</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- THREE PATHS -->
+<section id="offerings" style="padding:clamp(48px,7vw,96px) clamp(18px,5vw,44px)">
+  <div style="max-width:1180px;margin:0 auto">
+    <div data-reveal style="text-align:center;max-width:620px;margin:0 auto 52px">
+      <div style="font:600 12px/1 Mulish,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#8F9E7E;margin-bottom:14px">What we offer</div>
+      <h2 style="font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(32px,4.6vw,50px);line-height:1.08;margin:0;color:#3D372E">Three sweet ways to celebrate</h2>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr));gap:26px">
+      <sc-for list="{{ paths }}" as="p" hint-placeholder-count="3">
+        <article data-reveal style="transition-delay:{{ p.delay }};background:#fff;border:1px solid #EFE7D8;border-radius:18px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 18px 40px -34px rgba(120,90,50,.55);transition:transform .35s ease,box-shadow .35s ease,opacity .9s,transform .9s" style-hover="transform:translateY(-6px);box-shadow:0 26px 50px -30px rgba(120,90,50,.5)">
+          <div style="aspect-ratio:5/4;overflow:hidden"><image-slot id="{{ p.slot }}" src="{{ p.src }}" credit="{{ p.credit }}" credit-href="{{ p.creditHref }}" shape="rect" placeholder="{{ p.ph }}"></image-slot></div>
+          <div style="padding:26px 26px 30px;display:flex;flex-direction:column;flex:1">
+            <h3 style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:26px;margin:0 0 10px;color:#3D372E">{{ p.title }}</h3>
+            <p style="font-size:15px;line-height:1.65;color:#6E665A;margin:0 0 22px;flex:1">{{ p.body }}</p>
+            <a href="{{ p.href }}" style="align-self:flex-start;display:inline-flex;align-items:center;gap:8px;font:600 12px/1 Mulish,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#B58A5F;border-bottom:1.5px solid #E4D6BF;padding-bottom:5px;transition:border-color .25s,color .25s" style-hover="border-color:#B58A5F;color:#9E764C">{{ p.cta }} &rarr;</a>
+          </div>
+        </article>
+      </sc-for>
+    </div>
+  </div>
+</section>
+
+<!-- THE CAKE STUDIO -->
+<section id="studio" style="background:#F1EDE2;padding:clamp(52px,8vw,110px) clamp(18px,5vw,44px)">
+  <div style="max-width:1180px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:clamp(30px,5vw,66px);align-items:center">
+    <div data-reveal style="position:relative">
+      <div style="aspect-ratio:1/1;border-radius:18px;overflow:hidden;box-shadow:0 26px 60px -34px rgba(120,90,50,.55)">
+        <image-slot id="studio-space" src="https://images.unsplash.com/photo-1689037676470-b72230d5236e?q=80&w=1400&auto=format&fit=crop" credit="Photo by Amy Vosters on Unsplash" credit-href="https://unsplash.com/@amyvosters" shape="rect" placeholder="The Cake Studio interior"></image-slot>
+      </div>
+      <div style="position:absolute;right:-8px;top:-8px;background:#C97F89;color:#fff;border-radius:14px;padding:12px 18px;box-shadow:0 14px 30px -16px rgba(150,80,90,.6);text-align:center">
+        <div style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:22px;line-height:1">As seen on</div>
+        <div style="font:700 15px/1 Mulish,sans-serif;letter-spacing:.16em;margin-top:3px">WJZ&#8209;TV</div>
+      </div>
+    </div>
+    <div data-reveal style="transition-delay:.1s">
+      <div style="font:600 12px/1 Mulish,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#8F9E7E;margin-bottom:16px">A new chapter</div>
+      <h2 style="font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(32px,4.8vw,52px);line-height:1.06;margin:0 0 20px;color:#3D372E">Welcome to The Cake Studio</h2>
+      <p style="font-size:16.5px;line-height:1.75;color:#6E665A;margin:0 0 18px;max-width:480px">What began at a home kitchen now has a home of its own. Our bright new studio in downtown Baltimore is where custom cakes come to life and where Cake + Sip guests gather to create, sip, and celebrate together.</p>
+      <p style="font-size:16.5px;line-height:1.75;color:#6E665A;margin:0 0 28px;max-width:480px">It is a milestone we dreamed about for years, and we were so proud to share the story live on WJZ&#8209;TV.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:14px 34px;align-items:center">
+        <div>
+          <div style="font:600 11px/1 Mulish,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#8F9E7E;margin-bottom:6px">Visit us</div>
+          <div style="font-family:'Cormorant Garamond',serif;font-size:23px;color:#3D372E;line-height:1.2">32 S Calvert St<br>Baltimore, MD</div>
+        </div>
+        <a href="#top" style="display:inline-flex;align-items:center;padding:15px 28px;border-radius:999px;background:transparent;border:1px solid #C9A57C;color:#3D372E;font:600 12px/1 Mulish,sans-serif;letter-spacing:.1em;text-transform:uppercase;transition:background .25s" style-hover="background:#EBDFCB">Get directions</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CAKE + SIP BOOKING -->
+<section id="cakesip" style="padding:clamp(52px,8vw,110px) clamp(18px,5vw,44px)">
+  <div style="max-width:1180px;margin:0 auto">
+    <div data-reveal style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:46px">
+      <div style="max-width:560px">
+        <div style="font:600 12px/1 Mulish,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#8F9E7E;margin-bottom:14px">Cake + Sip Experiences</div>
+        <h2 style="font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(32px,4.8vw,52px);line-height:1.06;margin:0 0 14px;color:#3D372E">Reserve your seat at the table</h2>
+        <p style="font-size:16px;line-height:1.7;color:#6E665A;margin:0">Hands on decorating, a glass in hand, and a room full of good energy. Seats are limited and they sell out fast, so grab yours below.</p>
+      </div>
+      <div style="font:500 13px/1.5 Mulish,sans-serif;color:#8A8175;font-style:italic">New themes every month &#128149;</div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:24px">
+      <sc-for list="{{ eventCards }}" as="ev" hint-placeholder-count="3">
+        <article data-reveal style="transition-delay:{{ ev.delay }};background:#fff;border:1px solid #EFE7D8;border-radius:18px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 18px 42px -34px rgba(120,90,50,.55)">
+          <div style="position:relative;aspect-ratio:16/10;overflow:hidden">
+            <image-slot id="{{ ev.slot }}" src="{{ ev.src }}" credit="{{ ev.credit }}" credit-href="{{ ev.creditHref }}" shape="rect" placeholder="{{ ev.theme }}"></image-slot>
+            <span style="position:absolute;top:14px;left:14px;background:rgba(251,247,240,.94);color:#6F8059;font:600 10.5px/1 Mulish,sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:7px 12px;border-radius:999px">{{ ev.tag }}</span>
+            <span style="{{ ev.badgeStyle }}">{{ ev.spotsLabel }}</span>
+          </div>
+          <div style="padding:24px 24px 26px;display:flex;flex-direction:column;flex:1">
+            <h3 style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:25px;line-height:1.12;margin:0 0 10px;color:#3D372E">{{ ev.theme }}</h3>
+            <p style="font-size:14px;line-height:1.6;color:#6E665A;margin:0 0 18px;flex:1">{{ ev.blurb }}</p>
+            <div style="display:flex;align-items:center;gap:16px;font:500 13px/1 Mulish,sans-serif;color:#6E665A;margin-bottom:20px;flex-wrap:wrap">
+              <span style="display:inline-flex;align-items:center;gap:7px"><span style="color:#B58A5F">&#128197;</span>{{ ev.date }}</span>
+              <span style="display:inline-flex;align-items:center;gap:7px"><span style="color:#B58A5F">&#128336;</span>{{ ev.time }}</span>
+              <span style="font-weight:700;color:#3D372E;margin-left:auto">{{ ev.price }}</span>
+            </div>
+
+            <sc-if value="{{ ev.sold }}" hint-placeholder-val="{{ false }}">
+              <div>
+                <sc-if value="{{ ev.isDone }}" hint-placeholder-val="{{ false }}">
+                  <div style="background:#EEF1E7;border:1px solid #D6DEC6;border-radius:12px;padding:14px 16px;font:500 13.5px/1.5 Mulish,sans-serif;color:#5F6E4B;text-align:center">You are on the list &#127881; We will email you the moment a seat opens.</div>
+                </sc-if>
+                <sc-if value="{{ ev.showWaitButton }}" hint-placeholder-val="{{ true }}">
+                  <button onClick="{{ ev.onWait }}" style="width:100%;padding:15px;border-radius:999px;background:transparent;border:1px solid #C97F89;color:#C97F89;font:600 12px/1 Mulish,sans-serif;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:background .25s,color .25s" style-hover="background:#F6E1E3;color:#B0616C">Join the waitlist</button>
+                </sc-if>
+                <sc-if value="{{ ev.showWaitForm }}" hint-placeholder-val="{{ false }}">
+                  <form onSubmit="{{ ev.onWaitSubmit }}" style="display:flex;flex-direction:column;gap:10px">
+                    <label style="font:500 12px/1 Mulish,sans-serif;letter-spacing:.06em;color:#8A8175">Get notified when a seat opens</label>
+                    <div style="display:flex;gap:8px;flex-wrap:wrap">
+                      <input type="email" required placeholder="you@email.com" style="flex:1;min-width:140px;padding:13px 15px;border-radius:11px;border:1px solid #E2D8C6;background:#FBF8F2;font:400 14px/1 Mulish,sans-serif;color:#3D372E;outline:none" style-focus="border-color:#C97F89">
+                      <button type="submit" style="padding:13px 20px;border-radius:11px;background:#C97F89;color:#fff;border:none;font:600 12px/1 Mulish,sans-serif;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:background .25s" style-hover="background:#B0616C;color:#fff">Notify me</button>
+                    </div>
+                  </form>
+                </sc-if>
+              </div>
+            </sc-if>
+
+            <sc-if value="{{ ev.available }}" hint-placeholder-val="{{ true }}">
+              <div>
+                <sc-if value="{{ ev.isReserved }}" hint-placeholder-val="{{ false }}">
+                  <div style="background:#F3ECE0;border:1px solid #E4D6BF;border-radius:12px;padding:14px 16px;font:500 13.5px/1.5 Mulish,sans-serif;color:#9E764C;text-align:center">Seat saved &#10024; Check your email for the details.</div>
+                </sc-if>
+                <sc-if value="{{ ev.showReserve }}" hint-placeholder-val="{{ true }}">
+                  <button onClick="{{ ev.onReserve }}" style="width:100%;padding:15px;border-radius:999px;background:#B58A5F;color:#fff;border:none;font:600 12px/1 Mulish,sans-serif;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:background .25s,transform .25s" style-hover="background:#9E764C;color:#fff;transform:translateY(-2px)">Reserve your spot</button>
+                </sc-if>
+              </div>
+            </sc-if>
+          </div>
+        </article>
+      </sc-for>
+    </div>
+    <p data-reveal style="text-align:center;margin:38px 0 0;font-size:15px;color:#6E665A">Planning something private? <a href="#inquiry" style="font-weight:600;border-bottom:1.5px solid #E4D6BF">Book a private Cake + Sip party</a></p>
+  </div>
+</section>
+
+<!-- MEET DAISY -->
+<section id="daisy" style="background:#F1EDE2;padding:clamp(52px,8vw,110px) clamp(18px,5vw,44px)">
+  <div style="max-width:1080px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:clamp(30px,5vw,64px);align-items:center">
+    <div data-reveal style="position:relative;max-width:420px;justify-self:center;width:100%">
+      <div style="aspect-ratio:4/5;border-radius:18px;overflow:hidden;box-shadow:0 26px 60px -34px rgba(120,90,50,.55)">
+        <image-slot id="daisy-portrait" src="https://images.unsplash.com/photo-1519733870-f96bef9bc85f?q=80&w=1400&auto=format&fit=crop" credit="Photo by Holly Stratton on Unsplash" credit-href="https://unsplash.com/@holly_buildalifeyoulove" shape="rect" placeholder="Portrait of Daisy"></image-slot>
+      </div>
+      <div class="floaty" style="position:absolute;left:-16px;bottom:-16px;background:#fff;border:1px solid #EEE5D6;border-radius:16px;padding:14px 20px;box-shadow:0 16px 34px -20px rgba(120,90,50,.5)">
+        <div style="font-family:'Pinyon Script',cursive;font-size:30px;color:#C97F89;line-height:1">Daisy</div>
+        <div style="font:600 10px/1.4 Mulish,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#8A8175">Owner &amp; Creator</div>
+      </div>
+    </div>
+    <div data-reveal style="transition-delay:.1s">
+      <div style="font-family:'Pinyon Script',cursive;font-size:34px;color:#C97F89;line-height:1;margin-bottom:6px">hey there!</div>
+      <h2 style="font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(32px,4.6vw,50px);line-height:1.06;margin:0 0 22px;color:#3D372E">I am Daisy</h2>
+      <p style="font-size:16.5px;line-height:1.75;color:#6E665A;margin:0 0 18px;max-width:490px">I am a passionate, self taught baker in Baltimore who pours creativity and love into every dessert. What started in my home kitchen has grown into a full studio, and I still pinch myself every day.</p>
+      <p style="font-size:16.5px;line-height:1.75;color:#6E665A;margin:0 0 30px;max-width:490px">From picturesque cakes and cupcakes to next level wedding tiers and lively Cake + Sip nights, I take pride in creating sweet memories that leave lasting impressions. I cannot wait to be part of your next celebration.</p>
+      <a href="#top" style="display:inline-flex;align-items:center;gap:8px;font:600 12px/1 Mulish,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#B58A5F;border-bottom:1.5px solid #E4D6BF;padding-bottom:6px;transition:border-color .25s" style-hover="border-color:#B58A5F">More about Daisy &rarr;</a>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section style="padding:clamp(56px,8vw,110px) clamp(18px,5vw,44px)">
+  <div data-reveal onMouseEnter="{{ pauseT }}" onMouseLeave="{{ resumeT }}" style="max-width:820px;margin:0 auto;text-align:center">
+    <div style="font:600 12px/1 Mulish,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#8F9E7E;margin-bottom:26px">Kind words</div>
+    <div style="font-family:'Cormorant Garamond',serif;font-size:60px;line-height:0;color:#E6ABB0;height:34px">&#8220;</div>
+    <blockquote style="font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;font-size:clamp(26px,4vw,42px);line-height:1.25;color:#3D372E;margin:0 0 26px;text-wrap:balance">{{ testimonial.quote }}</blockquote>
+    <div style="font:600 12px/1 Mulish,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#B58A5F;margin-bottom:4px">{{ testimonial.name }}</div>
+    <div style="font-size:13px;color:#8A8175">{{ testimonial.meta }}</div>
+    <div style="display:flex;align-items:center;justify-content:center;gap:18px;margin-top:34px">
+      <button onClick="{{ prevT }}" aria-label="Previous" style="width:42px;height:42px;border-radius:999px;border:1px solid #DCCFB8;background:transparent;color:#3D372E;font-size:16px;cursor:pointer;transition:background .25s" style-hover="background:#F3ECE0">&larr;</button>
+      <div style="display:flex;gap:9px">
+        <sc-for list="{{ dots }}" as="d" hint-placeholder-count="3">
+          <button onClick="{{ d.go }}" aria-label="Go to quote" style="{{ d.style }}"></button>
+        </sc-for>
+      </div>
+      <button onClick="{{ nextT }}" aria-label="Next" style="width:42px;height:42px;border-radius:999px;border:1px solid #DCCFB8;background:transparent;color:#3D372E;font-size:16px;cursor:pointer;transition:background .25s" style-hover="background:#F3ECE0">&rarr;</button>
+    </div>
+  </div>
+</section>
+
+<!-- CUSTOM CAKE INQUIRY -->
+<section id="inquiry" style="padding:clamp(20px,4vw,40px) clamp(18px,5vw,44px) clamp(56px,8vw,110px)">
+  <div data-reveal style="max-width:900px;margin:0 auto;background:#fff;border:1px solid #EFE7D8;border-radius:24px;padding:clamp(30px,5vw,60px);box-shadow:0 28px 60px -40px rgba(120,90,50,.5)">
+    <sc-if value="{{ inqActive }}" hint-placeholder-val="{{ true }}">
+      <div>
+        <div style="text-align:center;max-width:520px;margin:0 auto 28px">
+          <div style="font:600 12px/1 Mulish,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#8F9E7E;margin-bottom:14px">Start an order</div>
+          <h2 style="font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(30px,4.4vw,46px);line-height:1.08;margin:0 0 12px;color:#3D372E">{{ inqHeading }}</h2>
+          <p style="font-size:15.5px;line-height:1.65;color:#6E665A;margin:0">{{ inqSub }}</p>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:center;gap:12px;max-width:420px;margin:0 auto 36px">
+          <sc-for list="{{ steps }}" as="st" hint-placeholder-count="2">
+            <div style="display:flex;align-items:center;gap:11px;flex:1;min-width:0">
+              <div style="{{ st.dotStyle }}">{{ st.num }}</div>
+              <div style="font:600 10.5px/1.2 Mulish,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:{{ st.labelColor }};min-width:0">{{ st.label }}</div>
+              <sc-if value="{{ st.showBar }}" hint-placeholder-val="{{ true }}"><div style="{{ st.barStyle }}"></div></sc-if>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </sc-if>
+
+    <div style="max-width:640px;margin:0 auto">
+      <sc-if value="{{ showStep1 }}" hint-placeholder-val="{{ true }}">
+        <div style="display:flex;flex-direction:column;gap:24px">
+          <sc-for list="{{ cakeChips }}" as="g" hint-placeholder-count="4">
+            <div>
+              <div style="font:600 11px/1 Mulish,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#8A8175;margin-bottom:12px">{{ g.label }}</div>
+              <div style="display:flex;flex-wrap:wrap;gap:10px">
+                <sc-for list="{{ g.items }}" as="c" hint-placeholder-count="4">
+                  <button onClick="{{ c.pick }}" style="{{ c.style }}">{{ c.label }}</button>
+                </sc-for>
+              </div>
+            </div>
+          </sc-for>
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:6px">
+            <button onClick="{{ toStep2 }}" style="display:inline-flex;align-items:center;justify-content:center;padding:16px 34px;border-radius:999px;background:#B58A5F;color:#fff;border:none;font:600 13px/1 Mulish,sans-serif;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:background .25s,transform .25s" style-hover="background:#9E764C;transform:translateY(-2px)">Continue &rarr;</button>
+            <span style="font-size:13.5px;color:#8A8175">{{ pickCount }}</span>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ showStep2 }}" hint-placeholder-val="{{ false }}">
+        <form onSubmit="{{ submitInquiry }}" style="display:flex;flex-direction:column;gap:22px">
+          <div>
+            <div style="font:600 11px/1 Mulish,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#8A8175;margin-bottom:12px">{{ whenGroup.label }}</div>
+            <div style="display:flex;flex-wrap:wrap;gap:10px">
+              <sc-for list="{{ whenGroup.items }}" as="c" hint-placeholder-count="4">
+                <button type="button" onClick="{{ c.pick }}" style="{{ c.style }}">{{ c.label }}</button>
+              </sc-for>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:16px">
+            <label style="display:flex;flex-direction:column;gap:7px">
+              <span style="font:600 11px/1 Mulish,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#8A8175">Your name</span>
+              <input value="{{ inqName }}" onInput="{{ onName }}" required placeholder="First and last" style="padding:14px 15px;border-radius:11px;border:1px solid #E2D8C6;background:#FBF8F2;font:400 14.5px/1 Mulish,sans-serif;color:#3D372E;outline:none" style-focus="border-color:#B58A5F">
+            </label>
+            <label style="display:flex;flex-direction:column;gap:7px">
+              <span style="font:600 11px/1 Mulish,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#8A8175">Email</span>
+              <input type="email" value="{{ inqEmail }}" onInput="{{ onEmail }}" required placeholder="you@email.com" style="padding:14px 15px;border-radius:11px;border:1px solid #E2D8C6;background:#FBF8F2;font:400 14.5px/1 Mulish,sans-serif;color:#3D372E;outline:none" style-focus="border-color:#B58A5F">
+            </label>
+          </div>
+          <label style="display:flex;flex-direction:column;gap:7px">
+            <span style="font:600 11px/1 Mulish,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#8A8175">Anything else? (optional)</span>
+            <textarea onInput="{{ onDetails }}" rows="3" placeholder="Colors, theme, inspiration, dietary needs..." style="padding:14px 15px;border-radius:11px;border:1px solid #E2D8C6;background:#FBF8F2;font:400 14.5px/1.5 Mulish,sans-serif;color:#3D372E;outline:none;resize:vertical">{{ inqDetails }}</textarea>
+          </label>
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:2px">
+            <button type="submit" style="display:inline-flex;align-items:center;justify-content:center;padding:16px 34px;border-radius:999px;background:#B58A5F;color:#fff;border:none;font:600 13px/1 Mulish,sans-serif;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:background .25s,transform .25s" style-hover="background:#9E764C;transform:translateY(-2px)">Send my inquiry &rarr;</button>
+            <button type="button" onClick="{{ backToStep1 }}" style="background:none;border:none;color:#8A8175;font:600 12px/1 Mulish,sans-serif;letter-spacing:.08em;text-transform:uppercase;cursor:pointer">&larr; Back</button>
+          </div>
+        </form>
+      </sc-if>
+
+      <sc-if value="{{ inqDone }}" hint-placeholder-val="{{ false }}">
+        <div style="text-align:center">
+          <div class="floaty" style="width:66px;height:66px;border-radius:999px;background:#EEF1E7;border:1px solid #D6DEC6;display:flex;align-items:center;justify-content:center;margin:0 auto 20px;font-size:30px;color:#6F8059">&#10003;</div>
+          <h3 style="font-family:'Cormorant Garamond',serif;font-weight:500;font-style:italic;font-size:clamp(26px,4vw,38px);margin:0 0 12px;color:#3D372E">Thank you, {{ inqFirstName }}!</h3>
+          <p style="font-size:15.5px;line-height:1.65;color:#6E665A;margin:0 auto 26px;max-width:450px">Your cake inquiry is in. Daisy will reach out to <strong style="color:#3D372E">{{ inqEmail }}</strong> within 24 hours with next steps.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:540px;margin:0 auto 30px">
+            <sc-for list="{{ summaryChips }}" as="sc" hint-placeholder-count="3">
+              <span style="display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border-radius:999px;background:#F3ECE0;border:1px solid #E4D6BF;font:500 13px/1 Mulish,sans-serif;color:#7A6A50"><span style="font:600 9.5px/1 Mulish,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#B58A5F">{{ sc.k }}</span>{{ sc.v }}</span>
+            </sc-for>
+          </div>
+          <button onClick="{{ resetInquiry }}" style="background:none;border:none;color:#B58A5F;font:600 12px/1 Mulish,sans-serif;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;border-bottom:1.5px solid #E4D6BF;padding-bottom:5px">Start another inquiry</button>
+        </div>
+      </sc-if>
+    </div>
+  </div>
+</section>
+
+<!-- INSTAGRAM / COMMUNITY -->
+<section style="padding:clamp(20px,4vw,30px) clamp(18px,5vw,44px) clamp(56px,8vw,100px)">
+  <div style="max-width:1180px;margin:0 auto">
+    <div data-reveal style="text-align:center;margin-bottom:36px">
+      <div style="font-family:'Pinyon Script',cursive;font-size:32px;color:#C97F89;line-height:1;margin-bottom:6px">follow along</div>
+      <h2 style="font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(28px,4vw,44px);line-height:1.08;margin:0 0 6px;color:#3D372E">A community of 21K sweet friends</h2>
+      <p style="font-size:15px;color:#6E665A;margin:0">See the latest bakes, behind the scenes, and studio moments.</p>
+    </div>
+    <div data-reveal style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:12px;margin-bottom:32px">
+      <sc-for list="{{ gram }}" as="ig" hint-placeholder-count="6">
+        <div style="aspect-ratio:1/1;border-radius:14px;overflow:hidden"><image-slot id="{{ ig.slot }}" src="{{ ig.src }}" credit="{{ ig.credit }}" credit-href="{{ ig.creditHref }}" shape="rect" placeholder="{{ ig.ph }}"></image-slot></div>
+      </sc-for>
+    </div>
+    <div style="text-align:center">
+      <a href="https://instagram.com/daisybakedit" style="display:inline-flex;align-items:center;gap:9px;padding:15px 30px;border-radius:999px;background:transparent;border:1px solid #D6C7B0;color:#3D372E;font:600 12px/1 Mulish,sans-serif;letter-spacing:.1em;text-transform:uppercase;transition:background .25s" style-hover="background:#F3ECE0">Follow @daisybakedit</a>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section style="padding:0 clamp(18px,5vw,44px) clamp(56px,8vw,100px)">
+  <div data-reveal style="max-width:1080px;margin:0 auto;background:#6F8059;border-radius:24px;padding:clamp(38px,6vw,72px) clamp(24px,5vw,60px);text-align:center;color:#F4F1E8;position:relative;overflow:hidden">
+    <div style="font-family:'Pinyon Script',cursive;font-size:34px;color:#EED9C4;line-height:1;margin-bottom:8px">stay in the loop</div>
+    <h2 style="font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(28px,4.4vw,46px);line-height:1.1;margin:0 0 12px">Join the list so you never miss an event</h2>
+    <p style="font-size:15.5px;line-height:1.6;color:#DCE2CE;margin:0 auto 30px;max-width:460px">Our Cake + Sip seats sell out fast. Be the first to know when new themes and dates drop.</p>
+    <sc-if value="{{ newsDone }}" hint-placeholder-val="{{ false }}">
+      <div style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:26px;color:#fff">Thank you, talk soon &#127874;</div>
+    </sc-if>
+    <sc-if value="{{ newsOpen }}" hint-placeholder-val="{{ true }}">
+      <form onSubmit="{{ submitNews }}" style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;max-width:480px;margin:0 auto">
+        <input type="email" required placeholder="Your email address" style="flex:1;min-width:200px;padding:16px 18px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:#fff;font:400 15px/1 Mulish,sans-serif;outline:none" style-focus="border-color:#fff">
+        <button type="submit" style="padding:16px 30px;border-radius:999px;background:#F4F1E8;color:#5F6E4B;border:none;font:600 13px/1 Mulish,sans-serif;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:background .25s" style-hover="background:#fff;color:#5F6E4B">Join</button>
+      </form>
+    </sc-if>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer style="background:#3D372E;color:#E4DACB;padding:clamp(48px,7vw,86px) clamp(18px,5vw,44px) 40px">
+  <div style="max-width:1180px;margin:0 auto">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:40px 30px;padding-bottom:44px;border-bottom:1px solid rgba(255,255,255,.14)">
+      <div style="grid-column:1/-1;max-width:360px">
+        <div style="font-family:'Pinyon Script',cursive;font-size:40px;color:#F4F1E8;line-height:1;margin-bottom:14px">Daisy Baked It</div>
+        <p style="font-size:14.5px;line-height:1.7;color:#B7AC99;margin:0">A designer cake studio in Baltimore, creating sweet memories one dessert at a time.</p>
+      </div>
+      <div>
+        <div style="font:600 11px/1 Mulish,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#8F9E7E;margin-bottom:16px">Explore</div>
+        <div style="display:flex;flex-direction:column;gap:11px">
+          <sc-for list="{{ footLinks }}" as="f" hint-placeholder-count="6">
+            <a href="#top" style="font-size:14.5px;color:#E4DACB;transition:color .2s" style-hover="color:#EED9C4">{{ f }}</a>
+          </sc-for>
+        </div>
+      </div>
+      <div>
+        <div style="font:600 11px/1 Mulish,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#8F9E7E;margin-bottom:16px">Visit</div>
+        <div style="font-size:14.5px;line-height:1.7;color:#B7AC99">The Cake Studio<br>32 S Calvert St<br>Baltimore, MD</div>
+      </div>
+      <div>
+        <div style="font:600 11px/1 Mulish,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#8F9E7E;margin-bottom:16px">Follow</div>
+        <div style="display:flex;flex-direction:column;gap:11px">
+          <a href="https://instagram.com/daisybakedit" style="font-size:14.5px;color:#E4DACB" style-hover="color:#EED9C4">Instagram</a>
+          <a href="#top" style="font-size:14.5px;color:#E4DACB" style-hover="color:#EED9C4">TikTok</a>
+          <a href="#top" style="font-size:14.5px;color:#E4DACB" style-hover="color:#EED9C4">Pinterest</a>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;padding-top:26px;font-size:12.5px;color:#8B8171">
+      <span>Copyright &copy; 2026 Daisy Baked It. All rights reserved.</span>
+      <span style="display:flex;gap:20px;flex-wrap:wrap"><a href="#top" style="color:#8B8171" style-hover="color:#E4DACB">Privacy Policy</a><a href="#top" style="color:#8B8171" style-hover="color:#E4DACB">Terms &amp; Conditions</a></span>
+    </div>
+  </div>
+</footer>
+
+<div id="dbi-trail" style="position:fixed;inset:0;pointer-events:none;z-index:55"></div>
+
+<a id="dbi-top" href="#top" aria-label="Back to top" style="position:fixed;right:22px;bottom:22px;z-index:50;width:50px;height:50px;border-radius:999px;background:#B58A5F;color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;box-shadow:0 14px 30px -12px rgba(120,90,50,.6);opacity:0;pointer-events:none;transform:translateY(12px)" style-hover="background:#9E764C;color:#fff">&uarr;</a>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = {
+    menuOpen: false,
+    tIndex: 0,
+    waitOpen: {},
+    waitDone: {},
+    reserved: {},
+    newsDone: false,
+    chips: { occasion: null, servings: null, flavor: null, budget: null, when: null },
+    inqStep: 1,
+    inqName: '',
+    inqEmail: '',
+    inqDetails: '',
+  };
+
+  events = [
+    { id:'pj', theme:'Pajamas & Prosecco', tag:'Girls Night', date:'Sat, Jun 27', time:'7:00 PM', price:'$65', spots:4, sold:false, slot:'ev-pj', src:'https://images.unsplash.com/photo-1581745069539-1e60d7f965f4?q=80&w=1400&auto=format&fit=crop', credit:'Photo by David Holifield on Unsplash', creditHref:'https://unsplash.com/@davidholifield', blurb:'Cozy up in your cutest pajamas, sip prosecco, and decorate a cake almost too pretty to eat.' },
+    { id:'mm', theme:'Mommy & Me Sundae Party', tag:'Family', date:'Sun, Jul 12', time:'4:00 PM', price:'$50', spots:9, sold:false, slot:'ev-mm', src:'https://images.unsplash.com/photo-1586985289688-ca3cf47d3e6e?q=80&w=1400&auto=format&fit=crop', credit:'Photo by American Heritage Chocolate on Unsplash', creditHref:'https://unsplash.com/@americanheritagechocolate', blurb:'A sweet afternoon for grown ups and little ones to decorate an ice cream inspired cake together.' },
+    { id:'90', theme:'90s vs 2000s Cake Decorating', tag:'Throwback', date:'Fri, Jul 25', time:'7:30 PM', price:'$65', spots:0, sold:true, slot:'ev-90', src:'https://images.unsplash.com/photo-1725524090474-16bb5f5ea238?q=80&w=1400&auto=format&fit=crop', credit:'Photo by Zyliss D K Household Brands on Unsplash', creditHref:'https://unsplash.com/@dkb1', blurb:'Pick your era, cue the playlist, and decorate a nostalgic cake with your favorite crew.' },
+  ];
+
+  paths = [
+    { title:'Custom Cakes & Cupcakes', body:'Picturesque, delicious, and made just for your moment. From birthdays to just because cravings.', cta:'See pricing', href:'#inquiry', slot:'path-cakes', src:'https://images.unsplash.com/photo-1603532553059-3facb851d937?q=80&w=1400&auto=format&fit=crop', credit:'Photo by Jr R on Unsplash', creditHref:'https://unsplash.com/@wachalala', ph:'Custom cake', delay:'0s' },
+    { title:'Weddings', body:'Elegant, next level tiers designed around your day. Tastings, sketches, and a stress free process.', cta:'Explore weddings', href:'#inquiry', slot:'path-wed', src:'https://images.unsplash.com/photo-1623428454614-abaf00244e52?q=80&w=1400&auto=format&fit=crop', credit:'Photo by Mads Eneqvist on Unsplash', creditHref:'https://unsplash.com/@madseneqvist', ph:'Wedding cake', delay:'.1s' },
+    { title:'Cake + Sip Experiences', body:'Hands on decorating with drinks in hand. Perfect for girls nights, parties, and team outings.', cta:'Book a Cake + Sip', href:'#cakesip', slot:'path-sip', src:'https://images.unsplash.com/photo-1649773289945-93a96051fd18?q=80&w=1400&auto=format&fit=crop', credit:'Photo by Mick Haupt on Unsplash', creditHref:'https://unsplash.com/@rocinante_11', ph:'Cake + Sip event', delay:'.2s' },
+  ];
+
+  testimonials = [
+    { quote:'Very demure, very classy. Elegant and tasty. I am so glad I used you for my wedding.', name:'MT', meta:'Wedding client' },
+    { quote:'The best girls night we have had in years. I booked the next Cake + Sip before I even left.', name:'Jasmine R.', meta:'Cake + Sip guest' },
+    { quote:'My daughter still talks about her birthday cake. Daisy made the whole thing feel effortless.', name:'Priya N.', meta:'Custom cake client' },
+  ];
+
+  gram = [
+    { slot:'ig1', ph:'Bake', src:'https://images.unsplash.com/photo-1540337706094-da10342c93d8?q=80&w=1400&auto=format&fit=crop', credit:'Photo by Jennifer Pallian on Unsplash', creditHref:'https://unsplash.com/@foodess' },
+    { slot:'ig2', ph:'Studio', src:'https://images.unsplash.com/photo-1574936423169-82494c75f01f?q=80&w=1400&auto=format&fit=crop', credit:'Photo by Holly Stratton on Unsplash', creditHref:'https://unsplash.com/@holly_buildalifeyoulove' },
+    { slot:'ig3', ph:'Event', src:'https://images.unsplash.com/photo-1635888070574-beb32aa9b06d?q=80&w=1400&auto=format&fit=crop', credit:'Photo by 12photostory on Unsplash', creditHref:'https://unsplash.com/@12photography' },
+    { slot:'ig4', ph:'Detail', src:'https://images.unsplash.com/photo-1655411880489-2f0d18785863?q=80&w=1400&auto=format&fit=crop', credit:'Photo by nygi on Unsplash', creditHref:'https://unsplash.com/@nyegi' },
+    { slot:'ig5', ph:'Wedding', src:'https://images.unsplash.com/photo-1535141192574-5d4897c12636?q=80&w=1400&auto=format&fit=crop', credit:'Photo by Alexandra Gornago on Unsplash', creditHref:'https://unsplash.com/@alexagornago' },
+    { slot:'ig6', ph:'Cupcakes', src:'https://images.unsplash.com/photo-1670843842446-b491d9cd3d23?q=80&w=1400&auto=format&fit=crop', credit:'Photo by Joanna Stolowicz on Unsplash', creditHref:'https://unsplash.com/@joanna_stolowicz' },
+  ];
+
+  footLinks = ['Menu', 'Pricing', 'Cake + Sip', 'Weddings', 'FAQ', 'Blog'];
+
+  cakeDefs = [
+    { key:'occasion', label:'Occasion', opts:['Birthday','Wedding','Baby shower','Bridal shower','Just because'] },
+    { key:'servings', label:'Servings', opts:['6 to 10','12 to 20','24 to 40','40 plus'] },
+    { key:'flavor', label:'Flavor', opts:['Vanilla bean','Chocolate fudge','Lemon & berry','Funfetti','Red velvet','Surprise me'] },
+    { key:'budget', label:'Budget', opts:['$75 to $150','$150 to $300','$300 plus'] },
+  ];
+  whenDef = { key:'when', label:'Ideal timing', opts:['This month','Next month','2+ months out','Just exploring'] };
+  chipLabels = { occasion:'Occasion', servings:'Servings', flavor:'Flavor', budget:'Budget', when:'Timing' };
+
+  componentDidMount() {
+    this._setupReveal();
+    this._onScroll = () => {
+      const d = document.documentElement;
+      const max = d.scrollHeight - d.clientHeight;
+      const top = window.scrollY || d.scrollTop || 0;
+      const pct = max > 0 ? (top / max) * 100 : 0;
+      const bar = document.getElementById('dbi-progress');
+      if (bar) bar.style.width = pct + '%';
+      const hdr = document.getElementById('dbi-header');
+      if (hdr) hdr.style.boxShadow = top > 12 ? '0 12px 30px -22px rgba(120,90,50,.55)' : 'none';
+      const btt = document.getElementById('dbi-top');
+      if (btt) {
+        const show = top > 560;
+        btt.style.opacity = show ? '1' : '0';
+        btt.style.pointerEvents = show ? 'auto' : 'none';
+        btt.style.transform = show ? 'translateY(0)' : 'translateY(12px)';
+      }
+    };
+    window.addEventListener('scroll', this._onScroll, { passive: true });
+    this._onScroll();
+    setTimeout(() => this._animateCount(), 350);
+    this._tTimer = setInterval(() => {
+      if (this._pauseT) return;
+      this.setState(x => ({ tIndex: (x.tIndex + 1) % this.testimonials.length }));
+    }, 6000);
+    this._setupTrail();
+  }
+  _setupTrail() {
+    const mm = (q) => window.matchMedia && window.matchMedia(q).matches;
+    const reduce = mm('(prefers-reduced-motion:reduce)');
+    const touchOnly = mm('(hover:none)') && mm('(pointer:coarse)');
+    if (reduce || touchOnly) return;
+    const base = 'https://images.unsplash.com/';
+    const tail = '?q=70&w=160&h=160&fit=crop&auto=format';
+    const ids = [
+      'photo-1621303837174-89787a7d4729','photo-1603532553059-3facb851d937','photo-1623428454614-abaf00244e52',
+      'photo-1649773289945-93a96051fd18','photo-1540337706094-da10342c93d8','photo-1574936423169-82494c75f01f',
+      'photo-1635888070574-beb32aa9b06d','photo-1655411880489-2f0d18785863','photo-1535141192574-5d4897c12636',
+      'photo-1670843842446-b491d9cd3d23',
+    ];
+    this._cakeImgs = ids.map(id => base + id + tail);
+    this._cakeImgs.forEach(u => { const p = new Image(); p.src = u; });
+    let ci = 0, last = 0, lx = 0, ly = 0;
+    this._onMove = (e) => {
+      const now = performance.now();
+      const dx = e.clientX - lx, dy = e.clientY - ly;
+      if (now - last < 65 || (dx * dx + dy * dy) < 300) return;
+      last = now; lx = e.clientX; ly = e.clientY;
+      const c = document.getElementById('dbi-trail');
+      if (!c) return;
+      const img = document.createElement('img');
+      img.src = this._cakeImgs[ci++ % this._cakeImgs.length];
+      img.alt = '';
+      img.style.cssText = 'position:fixed;left:' + e.clientX + 'px;top:' + e.clientY + 'px;width:40px;height:40px;object-fit:cover;border-radius:11px;box-shadow:0 8px 18px -7px rgba(120,90,50,.6);border:1.5px solid #fff;transform:translate(-50%,-50%);will-change:transform,opacity;animation:trailPop .95s ease-out forwards';
+      img.style.setProperty('--r', (Math.random() * 44 - 22) + 'deg');
+      c.appendChild(img);
+      setTimeout(() => img.remove(), 1000);
+    };
+    window.addEventListener('mousemove', this._onMove, { passive: true });
+  }
+  _animateCount() {
+    const el = document.getElementById('dbi-count');
+    if (!el) return;
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+    if (reduce) { el.textContent = '21K+'; return; }
+    const dur = 1400; let start = null;
+    const step = (ts) => {
+      if (start === null) start = ts;
+      const p = Math.min((ts - start) / dur, 1);
+      const eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(eased * 21) + 'K+';
+      if (p < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+  componentDidUpdate() {
+    if (this._io) this._observeAll();
+  }
+  componentWillUnmount() {
+    if (this._io) this._io.disconnect();
+    if (this._onScroll) window.removeEventListener('scroll', this._onScroll);
+    if (this._tTimer) clearInterval(this._tTimer);
+    if (this._onMove) window.removeEventListener('mousemove', this._onMove);
+  }
+  _setupReveal() {
+    if (typeof IntersectionObserver === 'undefined') {
+      document.querySelectorAll('[data-reveal]').forEach(el => el.setAttribute('data-shown',''));
+      return;
+    }
+    this._io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.setAttribute('data-shown',''); this._io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    this._observeAll();
+    setTimeout(() => this._observeAll(), 400);
+  }
+  _observeAll() {
+    document.querySelectorAll('[data-reveal]:not([data-shown])').forEach(el => this._io.observe(el));
+  }
+
+  _chipStyle(active) {
+    const base = 'padding:11px 18px;border-radius:999px;font:500 13.5px/1 Mulish,sans-serif;cursor:pointer;transition:all .22s ease;';
+    return active
+      ? base + 'background:#B58A5F;color:#fff;border:1px solid #B58A5F;'
+      : base + 'background:transparent;color:#6E665A;border:1px solid #E2D8C6;';
+  }
+  _dotStyle(active) {
+    const base = 'width:9px;height:9px;border-radius:999px;border:none;cursor:pointer;padding:0;transition:all .25s ease;';
+    return active ? base + 'background:#B58A5F;width:26px;' : base + 'background:#DCCFB8;';
+  }
+
+  renderVals() {
+    const s = this.state;
+    const delays = ['0s', '.1s', '.2s'];
+
+    const eventCards = this.events.map((ev, i) => {
+      const isOpen = !!s.waitOpen[ev.id];
+      const isDone = !!s.waitDone[ev.id];
+      const isReserved = !!s.reserved[ev.id];
+      const badgeStyle = 'position:absolute;bottom:14px;right:14px;font:600 10.5px/1 Mulish,sans-serif;letter-spacing:.1em;text-transform:uppercase;padding:7px 12px;border-radius:999px;' +
+        (ev.sold ? 'background:#C97F89;color:#fff;' : 'background:rgba(255,255,255,.94);color:#9E764C;');
+      return {
+        ...ev,
+        delay: delays[i] || '0s',
+        badgeStyle,
+        spotsLabel: ev.sold ? 'Sold out' : (ev.spots + ' spots left'),
+        available: !ev.sold,
+        isDone, isReserved,
+        showWaitButton: ev.sold && !isOpen && !isDone,
+        showWaitForm: ev.sold && isOpen && !isDone,
+        showReserve: !ev.sold && !isReserved,
+        onWait: () => this.setState(x => ({ waitOpen: { ...x.waitOpen, [ev.id]: !x.waitOpen[ev.id] } })),
+        onWaitSubmit: (e) => { e.preventDefault(); this.setState(x => ({ waitDone: { ...x.waitDone, [ev.id]: true } })); },
+        onReserve: () => this.setState(x => ({ reserved: { ...x.reserved, [ev.id]: true } })),
+      };
+    });
+
+    const paths = this.paths.map((p, i) => ({ ...p, delay: delays[i] || '0s' }));
+
+    const t = this.testimonials[s.tIndex % this.testimonials.length];
+    const dots = this.testimonials.map((_, i) => ({
+      style: this._dotStyle(i === s.tIndex),
+      go: () => this.setState({ tIndex: i }),
+    }));
+
+    const buildGroup = (d) => ({
+      label: d.label,
+      items: d.opts.map(o => ({
+        label: o,
+        style: this._chipStyle(s.chips[d.key] === o),
+        pick: () => this.setState(x => ({ chips: { ...x.chips, [d.key]: x.chips[d.key] === o ? null : o } })),
+      })),
+    });
+    const cakeChips = this.cakeDefs.map(buildGroup);
+    const whenGroup = buildGroup(this.whenDef);
+
+    const cakeKeys = ['occasion', 'servings', 'flavor', 'budget'];
+    const picked = cakeKeys.filter(k => s.chips[k]).length;
+    const pickCount = picked === 0 ? 'Pick a few, or skip ahead' : picked + ' of 4 selected';
+
+    const step = s.inqStep;
+    const steps = [
+      { num: '1', label: 'Your cake' },
+      { num: '2', label: 'Your details' },
+    ].map((st, i) => {
+      const active = step >= (i + 1);
+      return {
+        ...st,
+        dotStyle: 'flex:none;width:30px;height:30px;border-radius:999px;display:flex;align-items:center;justify-content:center;font:600 13px/1 Mulish,sans-serif;transition:all .3s ease;' +
+          (active ? 'background:#B58A5F;color:#fff;border:1px solid #B58A5F;' : 'background:transparent;color:#B7AC99;border:1px solid #E2D8C6;'),
+        labelColor: active ? '#3D372E' : '#B7AC99',
+        showBar: i === 0,
+        barStyle: 'flex:1;height:1.5px;border-radius:2px;min-width:20px;transition:background .3s ease;background:' + (step >= 2 ? '#B58A5F' : '#E4D6BF') + ';',
+      };
+    });
+
+    const summaryChips = [...cakeKeys, 'when'].filter(k => s.chips[k]).map(k => ({ k: this.chipLabels[k], v: s.chips[k] }));
+    const firstName = (s.inqName || '').trim().split(/\s+/)[0] || 'friend';
+    const headings = {
+      1: { h: 'Tell us about your cake', sub: 'A few quick taps to get us started. No long form, promise.' },
+      2: { h: 'Where should we send it?', sub: 'Add your details and Daisy will follow up with a quote.' },
+    };
+    const head = headings[step] || headings[1];
+
+    return {
+      menuOpen: s.menuOpen,
+      toggleMenu: () => this.setState(x => ({ menuOpen: !x.menuOpen })),
+      closeMenu: () => this.setState({ menuOpen: false }),
+      eventCards, paths, gram: this.gram, footLinks: this.footLinks,
+      testimonial: t,
+      dots,
+      prevT: () => this.setState(x => ({ tIndex: (x.tIndex + this.testimonials.length - 1) % this.testimonials.length })),
+      nextT: () => this.setState(x => ({ tIndex: (x.tIndex + 1) % this.testimonials.length })),
+      cakeChips, whenGroup, pickCount, steps, summaryChips,
+      inqActive: step < 3,
+      showStep1: step === 1,
+      showStep2: step === 2,
+      inqDone: step === 3,
+      inqHeading: head.h,
+      inqSub: head.sub,
+      inqName: s.inqName,
+      inqEmail: s.inqEmail,
+      inqDetails: s.inqDetails,
+      inqFirstName: firstName,
+      toStep2: () => this.setState({ inqStep: 2 }),
+      backToStep1: () => this.setState({ inqStep: 1 }),
+      submitInquiry: (e) => { e.preventDefault(); this.setState({ inqStep: 3 }); },
+      resetInquiry: () => this.setState({ inqStep: 1, inqName: '', inqEmail: '', inqDetails: '', chips: { occasion: null, servings: null, flavor: null, budget: null, when: null } }),
+      onName: (e) => this.setState({ inqName: e.target.value }),
+      onEmail: (e) => this.setState({ inqEmail: e.target.value }),
+      onDetails: (e) => this.setState({ inqDetails: e.target.value }),
+      pauseT: () => { this._pauseT = true; },
+      resumeT: () => { this._pauseT = false; },
+      newsDone: s.newsDone,
+      newsOpen: !s.newsDone,
+      submitNews: (e) => { e.preventDefault(); this.setState({ newsDone: true }); },
+    };
+  }
+}
+</script>
+</body>
+</html>
